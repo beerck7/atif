@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATiF Exam Prep - Sala A025</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-container">
+        <div class="glow-sphere glow-1"></div>
+        <div class="glow-sphere glow-2"></div>
+    </div>
+
+    <header class="app-header">
+        <div class="header-logo">
+            <i class="fa-solid fa-chart-line logo-icon"></i>
+            <div>
+                <h1>ATiF</h1>
+                <p>Analiza Techniczna i Fundamentalna</p>
+            </div>
+        </div>
+        
+    </header>
+
+    <main class="app-container">
+        <!-- Navigation Sidebar -->
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="tab-overview">
+                    <i class="fa-solid fa-house"></i> Overview
+                </button>
+                <button class="nav-btn" data-tab="tab-compendium">
+                    <i class="fa-solid fa-book-open"></i> Kompendium
+                </button>
+                <button class="nav-btn" data-tab="tab-flashcards">
+                    <i class="fa-solid fa-clone"></i> Fiszki
+                </button>
+                <button class="nav-btn" data-tab="tab-quiz">
+                    <i class="fa-solid fa-graduation-cap"></i> Symulator Testu
+                </button>
+                <button class="nav-btn" data-tab="tab-practice">
+                    <i class="fa-solid fa-circle-question"></i> Szybki Trening
+                </button>
+                <button class="nav-btn" data-tab="tab-calculators">
+                    <i class="fa-solid fa-calculator"></i> Kalkulatory
+                </button>
+            </nav>
+
+            
+        </aside>
+
+        <!-- Main Content Area -->
+        <section class="content-area">
+            
+            <!-- OVERVIEW TAB -->
+            <div id="tab-overview" class="tab-pane active">
+                <div class="welcome-card">
+                    <h2>Przygotowanie do Egzaminu ATiF</h2>
+                    <p>Witaj w dedykowanej aplikacji do nauki Analizy Technicznej i Fundamentalnej. System został zaprojektowany w oparciu o 14 oficjalnych wykładów, aby maksymalnie przygotować Cię do zaliczenia w systemie CEZ.</p>
+                    <div class="features-grid">
+                        <div class="feat-box">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <h3>Symulator CEZ</h3>
+                            <p>Generuj losowe zestawy 20 pytań z puli 120+ pytań testowych z natychmiastowym feedbackiem.</p>
+                        </div>
+                        <div class="feat-box">
+                            <i class="fa-solid fa-book-open"></i>
+                            <h3>Kompendium Wiedzy</h3>
+                            <p>Streszczenie wszystkich 14 wykładów w przejrzystej i interaktywnej formie.</p>
+                        </div>
+                        <div class="feat-box">
+                            <i class="fa-solid fa-clone"></i>
+                            <h3>Fiszki</h3>
+                            <p>Szybkie powtórki kluczowych definicji, wskaźników i formacji świecowych.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-section">
+                    <h3>Twój status nauki</h3>
+                    <div class="stats-row">
+                        <div class="stat-card">
+                            <span class="stat-num" id="stat-attempts">0</span>
+                            <span class="stat-label">Ukończone testy</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-num" id="stat-best-score">--</span>
+                            <span class="stat-label">Najlepszy wynik</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-num" id="stat-avg-score">--</span>
+                            <span class="stat-label">Średni wynik</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMPENDIUM TAB -->
+            <div id="tab-compendium" class="tab-pane">
+                <div class="section-title">
+                    <h2>Kompendium Wiedzy z Wykładów</h2>
+                    <p>Klikaj na poszczególne wykłady, aby rozwinąć szczegółowe podsumowanie i wzory.</p>
+                </div>
+                <div class="accordion" id="lectures-accordion">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- FLASHCARDS TAB -->
+            <div id="tab-flashcards" class="tab-pane">
+                <div class="section-title">
+                    <h2>Interaktywne Fiszki</h2>
+                    <p>Kliknij fiszkę, aby ją odwrócić i poznać odpowiedź. Użyj przycisków na dole, aby przechodzić do kolejnych.</p>
+                </div>
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard">
+                        <div class="card-face card-front">
+                            <span class="card-lecture" id="flash-lecture">Wykład 1</span>
+                            <p class="card-question" id="flash-question">Pytanie</p>
+                            <span class="click-hint"><i class="fa-solid fa-rotate"></i> Kliknij, aby odwrócić</span>
+                        </div>
+                        <div class="card-face card-back">
+                            <span class="card-lecture">Odpowiedź</span>
+                            <p class="card-answer" id="flash-answer">Odpowiedź</p>
+                            <span class="click-hint"><i class="fa-solid fa-rotate"></i> Kliknij, aby powrócić</span>
+                        </div>
+                    </div>
+                    <div class="flashcard-controls">
+                        <button class="control-btn" id="flash-prev"><i class="fa-solid fa-arrow-left"></i> Poprzednia</button>
+                        <span class="flash-progress" id="flash-progress">1 / 10</span>
+                        <button class="control-btn" id="flash-next">Następna <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUIZ TAB -->
+            <div id="tab-quiz" class="tab-pane">
+                <!-- Start Screen -->
+                <div class="quiz-box" id="quiz-start-screen">
+                    <div class="quiz-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h2>Rozpocznij Symulację Egzaminu</h2>
+                    <p>Test składa się z 20 losowych pytań jednokrotnego wyboru odzwierciedlających poziom trudności egzaminu w systemie CEZ.</p>
+                    
+                    <div class="quiz-settings">
+                        <div class="setting-item">
+                            <span class="setting-label">Limit czasu:</span>
+                            <span class="setting-value">20 minut</span>
+                        </div>
+                        <div class="setting-item">
+                            <span class="setting-label">Liczba pytań:</span>
+                            <span class="setting-value">20 pytań</span>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-large" id="start-quiz-btn">Rozpocznij Test</button>
+                </div>
+
+                <!-- Quiz Active Screen -->
+                <div class="quiz-box hidden" id="quiz-active-screen">
+                    <div class="quiz-header">
+                        <div class="quiz-progress-bar-container">
+                            <div class="quiz-progress-bar" id="quiz-progress-fill"></div>
+                        </div>
+                        <div class="quiz-meta">
+                            <span class="question-number" id="quiz-question-num">Pytanie 1 z 20</span>
+                            <span class="quiz-timer" id="quiz-timer"><i class="fa-regular fa-clock"></i> 20:00</span>
+                        </div>
+                    </div>
+
+                    <div class="quiz-body">
+                        <h3 class="quiz-question" id="quiz-question-text">Treść pytania?</h3>
+                        <div class="quiz-options" id="quiz-options-container">
+                            <!-- Options dynamically loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="quiz-footer">
+                        <button class="btn btn-secondary" id="quiz-prev-btn" disabled>Poprzednie</button>
+                        <button class="btn btn-primary" id="quiz-next-btn">Następne</button>
+                    </div>
+                </div>
+
+                <!-- Quiz Results Screen -->
+                <div class="quiz-box hidden" id="quiz-results-screen">
+                    <div class="results-header">
+                        <i class="fa-solid fa-trophy trophy-icon" id="results-icon"></i>
+                        <h2 id="results-title">Ukończyłeś test!</h2>
+                        <div class="score-display">
+                            <span class="score-value" id="results-score">18 / 20</span>
+                            <span class="score-percent" id="results-percent">(90%)</span>
+                        </div>
+                        <div class="simulated-grade" id="results-grade-box">
+                            <span>Symulowana ocena:</span>
+                            <strong id="results-grade">Ocena z PS + 0.5</strong>
+                        </div>
+                    </div>
+
+                    <div class="results-actions">
+                        <button class="btn btn-primary" id="restart-quiz-btn">Rozpocznij Nowy Test</button>
+                        <button class="btn btn-secondary" id="view-answers-btn">Przeglądaj Odpowiedzi</button>
+                    </div>
+
+                    <!-- Answers Review Area -->
+                    <div class="answers-review-container hidden" id="answers-review-area">
+                        <h3>Przegląd Pytań i Wyjaśnienia</h3>
+                        <div class="reviews-list" id="reviews-list-container">
+                            <!-- Review cards loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRACTICE TAB -->
+            <div id="tab-practice" class="tab-pane">
+                <!-- Start Screen -->
+                <div class="quiz-box" id="practice-start-screen">
+                    <div class="quiz-icon"><i class="fa-solid fa-circle-question"></i></div>
+                    <h2>Szybki Trening (Nauka)</h2>
+                    <p>Tryb szybkiej nauki z natychmiastowym feedbackiem. Pytania, na które odpowiesz błędnie, wracają do puli i pojawią się ponownie, dopóki nie udzielisz poprawnej odpowiedzi.</p>
+                    
+                    <div class="quiz-settings">
+                        <div class="setting-item">
+                            <span class="setting-label">Pula pytań:</span>
+                            <span class="setting-value">Cała baza (120 pytań)</span>
+                        </div>
+                        <div class="setting-item">
+                            <span class="setting-label">Tryb:</span>
+                            <span class="setting-value">Natychmiastowa odpowiedź & powtarzanie błędów</span>
+                        </div>
+                    </div>
+
+                    <div class="practice-actions-stack">
+                        <button class="btn btn-primary btn-large" id="start-practice-btn">Rozpocznij Nowy Trening</button>
+                        <button class="btn btn-secondary btn-large hidden" id="resume-practice-btn" style="margin-top: 1rem;">Wznów Poprzedni Trening</button>
+                    </div>
+                </div>
+
+                <!-- Practice Active Screen -->
+                <div class="quiz-box hidden" id="practice-active-screen">
+                    <div class="quiz-header">
+                        <div class="practice-stats-row">
+                            <div class="practice-stat-badge">
+                                <i class="fa-solid fa-check-double"></i> Przerobione: <span id="practice-stat-done">0</span>
+                            </div>
+                            <div class="practice-stat-badge">
+                                <i class="fa-solid fa-layer-group"></i> Pozostało w puli: <span id="practice-stat-remaining">120</span>
+                            </div>
+                            <div class="practice-stat-badge">
+                                <i class="fa-solid fa-percent"></i> Poprawność: <span id="practice-stat-accuracy">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quiz-body">
+                        <span class="lecture-tag" id="practice-lecture-tag">Wykład 1</span>
+                        <h3 class="quiz-question" id="practice-question-text">Treść pytania?</h3>
+                        <div class="quiz-options" id="practice-options-container">
+                            <!-- Options loaded dynamically -->
+                        </div>
+                        
+                        <!-- Explanation Box - hidden initially -->
+                        <div class="explanation-box hidden" id="practice-explanation-box">
+                            <h4 id="practice-feedback-title">Poprawnie!</h4>
+                            <p id="practice-explanation-text">Wyjaśnienie...</p>
+                        </div>
+                    </div>
+
+                    <div class="quiz-footer">
+                        <button class="btn btn-secondary" id="practice-quit-btn">Przerwij</button>
+                        <button class="btn btn-primary hidden" id="practice-next-btn">Następne Pytanie <i class="fa-solid fa-arrow-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Practice Results Screen -->
+                <div class="quiz-box hidden" id="practice-results-screen">
+                    <div class="results-header">
+                        <i class="fa-solid fa-circle-check trophy-icon" style="color: var(--accent-emerald)"></i>
+                        <h2>Trening Ukończony!</h2>
+                        <p>Odpowiedziałeś poprawnie na wszystkie pytania z puli.</p>
+                        <div class="score-display">
+                            <span class="score-value" id="practice-results-total">120 pyt.</span>
+                            <span class="score-percent">Opancerzony umysł!</span>
+                        </div>
+                    </div>
+
+                    <div class="results-actions">
+                        <button class="btn btn-primary" id="restart-practice-btn">Rozpocznij Ponownie</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CALCULATORS TAB -->
+            <div id="tab-calculators" class="tab-pane">
+                <div class="section-title">
+                    <h2>Kalkulatory Finansowe (Wykład 8 & 10)</h2>
+                    <p>Przetestuj w praktyce matematyczne modele przedstawione na wykładach.</p>
+                </div>
+
+                <div class="calculators-grid">
+                    <!-- Calc 1: Position Sizing -->
+                    <div class="calc-card">
+                        <h3><i class="fa-solid fa-shield-halved"></i> Zarządzanie Pozycją (Wykład 8)</h3>
+                        <p class="calc-desc">Oblicz maksymalną wielkość pozycji, tak aby nie przekroczyć określonego procentu ryzyka kapitału (np. max 3%).</p>
+                        
+                        <div class="form-group">
+                            <label for="calc-capital">Kapitał inwestycyjny (PLN):</label>
+                            <input type="number" id="calc-capital" value="10000" min="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="calc-risk">Maksymalne ryzyko (%):</label>
+                            <input type="number" id="calc-risk" value="3" min="0.1" max="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="calc-stoploss">Stop Loss (w PLN na jednostkę aktywa lub w pipsach):</label>
+                            <input type="number" id="calc-stoploss" value="300" min="1">
+                        </div>
+
+                        <button class="btn btn-primary" id="calc-position-btn">Oblicz pozycję</button>
+
+                        <div class="calc-result hidden" id="calc-position-result">
+                            <p>Dopuszczalna strata: <strong id="res-loss-val">300 PLN</strong></p>
+                            <p>Wielkość pozycji: <strong id="res-size-val">1.0</strong></p>
+                        </div>
+                    </div>
+
+                    <!-- Calc 2: Gordon-Shapiro Valuation -->
+                    <div class="calc-card">
+                        <h3><i class="fa-solid fa-chart-pie"></i> Model Gordona-Shapiro (Wykład 10)</h3>
+                        <p class="calc-desc">Oblicz wartość wewnętrzną akcji (WWA) na podstawie modelu stałego wzrostu dywidendy: V = D1 / (r - g).</p>
+
+                        <div class="form-group">
+                            <label for="calc-div">Oczekiwana dywidenda za rok D1 (PLN):</label>
+                            <input type="number" id="calc-div" value="5" min="0.1" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="calc-r">Wymagana stopa zwrotu r (%):</label>
+                            <input type="number" id="calc-r" value="10" min="0.1" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="calc-g">Stopa wzrostu dywidendy g (%):</label>
+                            <input type="number" id="calc-g" value="5" min="0" step="0.1">
+                        </div>
+
+                        <button class="btn btn-primary" id="calc-gordon-btn">Oblicz Wartość Akcji</button>
+
+                        <div class="calc-result hidden" id="calc-gordon-result">
+                            <p>Wartość wewnętrzna akcji: <strong id="res-gordon-val">100.00 PLN</strong></p>
+                            <p class="note">Uwaga: r musi być większe od g (r > g).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 Bert ATiF Exam Prep</p>
+    </footer>
+
+    <!-- App JS -->
+    <script src="quiz.js"></script>
+</body>
+</html>
